@@ -1,8 +1,11 @@
+ 
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Providers } from "./providers";
 import "./globals.css";
-import Link from "next/link";
+import { SidebarWithSearch } from "@/components/sidebarWithSearch";
 import Footer from "@/components/Footer";
+import { SimpleFooter } from "@/components/SimpleFooter";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,35 +24,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen flex ">
-        {/* Sidebar */}
-        <aside className="w-64 bg-gray-900 text-white p-4 space-y-4">
-          <h1 className="text-xl font-bold">TURNOSWEB</h1>
+      <html lang="en">
+        <body>
+          <div className="flex">
+              <SidebarWithSearch/>
+              <div className="flex flex-col flex-1">
+                <main className="flex-1 p-6">{children}</main>
+              </div>
+          </div>
+          {/* <Footer /> */}
+          <SimpleFooter/>
+        </body>
 
-          <nav className="flex flex-col space-y-2">
-            <Link href="/users"
-              className="bg-blue-600 text-white text py-2 px-3 rounded-lg hover:bg-blue-700 transition">
-              Usuarios
-            </Link>
-            <Link href="/coaches"
-              className="bg-blue-600 text-white py-2 px-3 rounded-lg hover:bg-blue-700 transition">
-              Profesores
-            </Link>
-            <Link href="/classes"
-              className="bg-blue-600 text-white py-2 px-3 rounded-lg hover:bg-blue-700 transition">
-              Clases
-            </Link>
-          </nav>
-        </aside>
-
-        {/* Contenido */}
-        <div className="flex flex-col flex-1">
-          <main className="flex-1 p-6">{children}</main>
-
-          <Footer />
-        </div>
-      </body>
-    </html>
+      </html>
   );
 }

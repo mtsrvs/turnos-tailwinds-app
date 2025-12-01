@@ -1,5 +1,4 @@
 import UserForm from "./userForm";
-import { fetchUsers } from "@/lib/userService";
 
 async function getUsers() {
   const res = await fetch("http://localhost:8080/users/all", {
